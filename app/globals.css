@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-display font-medium tracking-tight;
+  }
+  ::selection {
+    @apply bg-marigold/40;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-clay;
+  }
+}
+
+@layer components {
+  /* Ledger/index-card look for skill listings — the app's signature motif */
+  .ledger-card {
+    @apply bg-white rounded-card border border-ink/10 shadow-card p-5 relative;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 27px, rgba(20,33,61,0.045) 28px
+    );
+  }
+
+  .credit-pill {
+    @apply inline-flex items-center gap-1 font-mono text-sm font-medium
+           bg-marigold/15 text-marigold-dark border border-marigold/30
+           rounded-full px-2.5 py-0.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper
+           font-display text-sm font-medium px-5 py-2.5 rounded-full
+           hover:bg-ink-light transition-colors disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-ink
+           border border-ink/20 font-display text-sm font-medium px-5 py-2.5 rounded-full
+           hover:border-ink/50 transition-colors disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .input {
+    @apply w-full bg-white border border-ink/15 rounded-lg px-3.5 py-2.5 text-sm
+           placeholder:text-ink-dim focus:border-clay outline-none transition-colors;
+  }
+
+  .label {
+    @apply block text-xs font-display font-medium uppercase tracking-wide text-ink-dim mb-1.5;
+  }
+}
